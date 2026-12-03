@@ -38,6 +38,12 @@ final class Bearer extends CurlOpt implements Auth {
 		}
 		$this->authenticated = true;
 	}
+	public function validate_password(#[\SensitiveParameter] string $hash) : void {
+		if(!password_verify($this->token,$hash)) {
+			throw new \Exception('Bearer wrong token',403);
+		}
+		$this->authenticated = true;
+	}
 
 	public function authenticated() : bool {
 		return $this->authenticated;

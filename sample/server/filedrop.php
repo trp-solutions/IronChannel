@@ -13,6 +13,13 @@ function server_filedrop() {
 			\TRP\IronChannel\Server::confirm($auth);
 		}
 		elseif(false) {
+			$auth = \TRP\IronChannel\Bearer::get();
+			//$hash = password_hash('_TopSecret!*', PASSWORD_DEFAULT);
+			$hash = '$2y$10$41irzByagcfLHPYwwe5x..7crKnCB0Sq7PMlNh7AkQK8npxi1A/dK';
+			$auth->validate_password($hash);
+			\TRP\IronChannel\Server::confirm($auth);
+		}
+		elseif(false) {
 			$callback = function($header) {var_dump($header);return '_TopSecret!*';};
 			$auth = \TRP\IronChannel\Bearer::process($callback);
 			\TRP\IronChannel\Server::confirm($auth);
