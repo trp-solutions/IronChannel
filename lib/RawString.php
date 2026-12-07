@@ -19,10 +19,11 @@ class RawString extends CurlOpt implements Data, DataHash {
 		Server::allowed();
 		return file_get_contents('php://input');
 	}
-	public static function save($path) : void {
+	public static function save($path, int $max_bytes = 10485760) : void {
+		Server::allowed();
 		$input = fopen('php://input', 'rb');
 		$output = fopen($path, 'wb');
-		stream_copy_to_stream($input, $output);
+		stream_copy_to_stream($input, $output, $max_bytes);
 		fclose($input);
 		fclose($output);
 	}
